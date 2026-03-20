@@ -265,8 +265,57 @@ package struct QueryAnalyzer: Sendable {
     }
 
     private static let stopWords: Set<String> = [
-        "a", "an", "and", "are", "at", "did", "do", "for", "from", "in", "is", "of",
-        "on", "or", "the", "to", "what", "when", "where", "which", "who", "with"
+        // English
+        "a", "about", "above", "after", "again", "all", "also", "am", "an", "and",
+        "any", "are", "as", "at", "be", "been", "being", "but", "by", "can", "did",
+        "do", "does", "during", "each", "few", "for", "from", "get", "got", "had",
+        "has", "have", "he", "her", "here", "him", "his", "how", "i", "if", "in",
+        "into", "is", "it", "its", "itself", "just", "let", "me", "more", "most",
+        "my", "no", "not", "now", "of", "on", "only", "or", "other", "our", "out",
+        "own", "same", "she", "should", "so", "some", "such", "than", "that", "the",
+        "their", "them", "then", "there", "these", "they", "this", "those", "through",
+        "to", "too", "under", "until", "up", "us", "very", "was", "we", "were",
+        "what", "when", "where", "which", "while", "who", "whom", "why", "will",
+        "with", "would", "you", "your",
+        // Russian
+        "а", "без", "более", "бы", "был", "была", "были", "было", "быть", "в",
+        "вам", "вас", "весь", "во", "вот", "все", "всего", "всем", "всех", "вы",
+        "где", "да", "даже", "для", "до", "его", "ее", "ей", "ему", "если", "есть",
+        "еще", "же", "за", "здесь", "и", "из", "или", "им", "их", "к", "как",
+        "ко", "когда", "кто", "ли", "либо", "мне", "много", "может", "мой", "моя",
+        "мы", "на", "надо", "наш", "не", "него", "нее", "нет", "ни", "них", "но",
+        "ну", "о", "об", "однако", "он", "она", "они", "оно", "от", "очень", "по",
+        "под", "при", "про", "с", "са", "сам", "свой", "себе", "себя", "си", "со",
+        "совсем", "так", "также", "там", "те", "тем", "то", "того", "тоже", "той",
+        "только", "том", "тот", "туда", "ты", "у", "уж", "уже", "хотя", "чего",
+        "чем", "что", "чтобы", "чуть", "эта", "эти", "это", "этот", "я",
+        // German
+        "ab", "aber", "alle", "allem", "allen", "aller", "alles", "als", "also",
+        "am", "an", "ander", "andere", "anderem", "anderen", "anderer", "anderes",
+        "anderm", "andern", "anderr", "anders", "auch", "auf", "aus", "bei", "bin",
+        "bis", "bist", "da", "damit", "dann", "das", "dasselbe", "dazu", "daß",
+        "dein", "deine", "deinem", "deinen", "deiner", "deines", "dem", "den",
+        "denn", "der", "derer", "derselbe", "derselben", "des", "desselben",
+        "dessen", "dich", "die", "dies", "diese", "diesem", "diesen", "dieser",
+        "dieses", "dir", "doch", "dort", "du", "durch", "ein", "eine", "einem",
+        "einen", "einer", "eines", "einig", "einige", "einigem", "einigen",
+        "einiger", "einiges", "einmal", "er", "es", "etwas", "euch", "für", "gegen",
+        "gewesen", "hab", "habe", "haben", "hat", "hatte", "hatten", "hier", "hin",
+        "hinter", "ich", "ihm", "ihn", "ihnen", "ihr", "ihre", "ihrem", "ihren",
+        "ihrer", "ihres", "im", "in", "indem", "ins", "ist", "jede", "jedem",
+        "jeden", "jeder", "jedes", "jetzt", "kann", "kein", "keine", "keinem",
+        "keinen", "keiner", "keines", "können", "könnte", "machen", "man", "manche",
+        "manchem", "manchen", "mancher", "manches", "mein", "meine", "meinem",
+        "meinen", "meiner", "meines", "mich", "mir", "mit", "muss", "musste",
+        "nach", "nicht", "nichts", "noch", "nun", "nur", "ob", "oder", "ohne",
+        "sehr", "sein", "seine", "seinem", "seinen", "seiner", "seines", "selbst",
+        "sich", "sie", "sind", "so", "solche", "solchem", "solchen", "solcher",
+        "solches", "soll", "sollte", "sondern", "sonst", "um", "und", "uns",
+        "unse", "unsem", "unsen", "unser", "unses", "unter", "viel", "vom", "von",
+        "vor", "war", "waren", "warst", "was", "weg", "weil", "weiter", "welche",
+        "welchem", "welchen", "welcher", "welches", "wenn", "wer", "werden", "wie",
+        "wieder", "will", "wir", "wird", "wo", "wollen", "wollte", "während",
+        "würde", "würden", "zu", "zum", "zur", "zwar", "zwischen", "über"
     ]
 
     private static let entityCueWords: Set<String> = [
